@@ -1,0 +1,20 @@
+meta {
+  name: Favorite no auth
+  type: grpc
+  seq: 6
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/FavoriteArticle
+}
+
+body:json {
+  {
+    "slug": "some-slug"
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

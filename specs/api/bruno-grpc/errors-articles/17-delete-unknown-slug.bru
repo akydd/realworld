@@ -1,0 +1,24 @@
+meta {
+  name: Delete unknown slug
+  type: grpc
+  seq: 17
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/DeleteArticle
+}
+
+headers {
+  authorization: Token {{earr_token}}
+}
+
+body:json {
+  {
+    "slug": "unknown-slug-{{uid}}"
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

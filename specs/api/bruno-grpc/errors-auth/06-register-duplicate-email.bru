@@ -1,0 +1,24 @@
+meta {
+  name: Register duplicate email
+  type: grpc
+  seq: 6
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "dup2_{{uid}}",
+      "email": "dup_{{uid}}@test.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Main follows celeb
+  type: grpc
+  seq: 4
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ProfileService/FollowUser
+}
+
+headers {
+  authorization: Token {{main_token}}
+}
+
+body:json {
+  {
+    "username": "feedceleb_{{uid}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.profile.following).to.eql(true);
+}

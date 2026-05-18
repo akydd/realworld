@@ -1,0 +1,22 @@
+meta {
+  name: Verify empty string normalization persisted
+  type: grpc
+  seq: 7
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/GetUser
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {}
+}
+
+script:post-response {
+  expect(res.body.user.bio).to.be.null;
+}

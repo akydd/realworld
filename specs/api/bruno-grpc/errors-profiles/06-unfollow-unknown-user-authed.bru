@@ -1,0 +1,24 @@
+meta {
+  name: Unfollow unknown user authed
+  type: grpc
+  seq: 6
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ProfileService/UnfollowUser
+}
+
+headers {
+  authorization: Token {{eprof_token}}
+}
+
+body:json {
+  {
+    "username": "unknown_user_{{uid}}"
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

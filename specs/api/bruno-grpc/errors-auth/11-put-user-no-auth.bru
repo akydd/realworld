@@ -1,0 +1,22 @@
+meta {
+  name: Update user no auth
+  type: grpc
+  seq: 11
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/UpdateUser
+}
+
+body:json {
+  {
+    "user": {
+      "bio": {"value": "some bio"}
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

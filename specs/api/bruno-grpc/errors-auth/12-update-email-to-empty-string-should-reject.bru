@@ -1,0 +1,26 @@
+meta {
+  name: Update email to empty string should reject
+  type: grpc
+  seq: 12
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/UpdateUser
+}
+
+headers {
+  authorization: Token {{dup_token}}
+}
+
+body:json {
+  {
+    "user": {
+      "email": ""
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

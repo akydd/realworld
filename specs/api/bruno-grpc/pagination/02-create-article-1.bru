@@ -1,0 +1,28 @@
+meta {
+  name: Create article 1
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "article": {
+      "title": "Pagination Article 1 {{uid}}",
+      "description": "First article",
+      "body": "Body"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("slug1", res.body.article.slug);
+}

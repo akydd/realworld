@@ -1,0 +1,20 @@
+meta {
+  name: Verify deletion
+  type: grpc
+  seq: 16
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/GetArticleBySlug
+}
+
+body:json {
+  {
+    "slug": "{{slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

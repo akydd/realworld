@@ -1,0 +1,26 @@
+meta {
+  name: Update username to empty string should reject
+  type: grpc
+  seq: 13
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/UpdateUser
+}
+
+headers {
+  authorization: Token {{dup_token}}
+}
+
+body:json {
+  {
+    "user": {
+      "username": ""
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

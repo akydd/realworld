@@ -1,0 +1,21 @@
+meta {
+  name: Verify comment survived the failed delete
+  type: grpc
+  seq: 8
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/GetComments
+}
+
+body:json {
+  {
+    "slug": "{{authz_slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.comments.length).to.eql(1);
+  expect(res.body.comments[0].id).to.eql(bru.getVar("authz_comment_id"));
+}

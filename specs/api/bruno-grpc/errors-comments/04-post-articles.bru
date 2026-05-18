@@ -1,0 +1,28 @@
+meta {
+  name: Create article for comment error tests
+  type: grpc
+  seq: 4
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+headers {
+  authorization: Token {{ecmt_token}}
+}
+
+body:json {
+  {
+    "article": {
+      "title": "Comment Error Article {{uid}}",
+      "description": "For comment error tests",
+      "body": "body"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("ecmt_slug", res.body.article.slug);
+}

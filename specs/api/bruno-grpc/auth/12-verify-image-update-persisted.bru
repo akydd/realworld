@@ -1,0 +1,22 @@
+meta {
+  name: Verify image update persisted
+  type: grpc
+  seq: 12
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/GetUser
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {}
+}
+
+script:post-response {
+  expect(res.body.user.image).to.eql("https://example.com/image.png");
+}

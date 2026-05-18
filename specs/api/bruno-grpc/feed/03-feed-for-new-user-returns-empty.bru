@@ -1,0 +1,26 @@
+meta {
+  name: Feed for new user returns empty
+  type: grpc
+  seq: 3
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/FeedArticles
+}
+
+headers {
+  authorization: Token {{main_token}}
+}
+
+body:json {
+  {
+    "limit": 20,
+    "offset": 0
+  }
+}
+
+script:post-response {
+  expect(res.body.articles.length).to.eql(0);
+  expect(res.body.articlesCount).to.eql(0);
+}

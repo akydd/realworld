@@ -1,0 +1,24 @@
+meta {
+  name: Unfavorite unknown slug
+  type: grpc
+  seq: 16
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/UnfavoriteArticle
+}
+
+headers {
+  authorization: Token {{earr_token}}
+}
+
+body:json {
+  {
+    "slug": "unknown-slug-{{uid}}"
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

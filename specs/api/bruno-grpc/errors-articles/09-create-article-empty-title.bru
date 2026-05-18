@@ -1,0 +1,28 @@
+meta {
+  name: Create article empty title
+  type: grpc
+  seq: 9
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+headers {
+  authorization: Token {{earr_token}}
+}
+
+body:json {
+  {
+    "article": {
+      "title": "",
+      "description": "desc",
+      "body": "body"
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

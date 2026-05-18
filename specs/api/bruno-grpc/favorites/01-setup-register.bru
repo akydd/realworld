@@ -1,0 +1,24 @@
+meta {
+  name: Setup register
+  type: grpc
+  seq: 1
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "fav_{{uid}}",
+      "email": "fav_{{uid}}@test.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("token", res.body.user.token);
+}

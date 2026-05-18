@@ -1,0 +1,27 @@
+meta {
+  name: List comments
+  type: grpc
+  seq: 4
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/GetComments
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "slug": "{{slug}}"
+  }
+}
+
+script:post-response {
+  expect(Array.isArray(res.body.comments)).to.eql(true);
+  expect(res.body.comments.length).to.eql(1);
+  expect(res.body.comments[0].body).to.eql("Test comment body");
+  expect(res.body.comments[0].author.username).to.eql("cmt_" + bru.getVar("uid"));
+}

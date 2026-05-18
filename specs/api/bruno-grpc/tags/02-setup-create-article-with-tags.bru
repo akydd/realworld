@@ -1,0 +1,29 @@
+meta {
+  name: Setup create article with tags
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "article": {
+      "title": "Tag Test Article {{uid}}",
+      "description": "For tag tests",
+      "body": "Article body",
+      "tagList": ["tag_{{uid}}_a", "tag_{{uid}}_b"]
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("slug", res.body.article.slug);
+}

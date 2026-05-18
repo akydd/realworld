@@ -1,0 +1,27 @@
+meta {
+  name: Update user bio to null should accept for nullable field
+  type: grpc
+  seq: 9
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/UpdateUser
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "user": {
+      "bio": {}
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("token", res.body.user.token);
+  expect(res.body.user.bio).to.be.null;
+}

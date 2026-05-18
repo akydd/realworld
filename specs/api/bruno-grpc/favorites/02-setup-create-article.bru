@@ -1,0 +1,28 @@
+meta {
+  name: Setup create article
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "article": {
+      "title": "Favorites Test Article {{uid}}",
+      "description": "For favorites tests",
+      "body": "Article body"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("slug", res.body.article.slug);
+}

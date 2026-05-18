@@ -1,0 +1,24 @@
+meta {
+  name: Register main user
+  type: grpc
+  seq: 1
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "feedmain_{{uid}}",
+      "email": "feedmain_{{uid}}@test.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("main_token", res.body.user.token);
+}

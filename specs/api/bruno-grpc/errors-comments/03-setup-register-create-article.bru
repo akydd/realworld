@@ -1,0 +1,24 @@
+meta {
+  name: Setup register create article
+  type: grpc
+  seq: 3
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "ecmt_{{uid}}",
+      "email": "ecmt_{{uid}}@test.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("ecmt_token", res.body.user.token);
+}

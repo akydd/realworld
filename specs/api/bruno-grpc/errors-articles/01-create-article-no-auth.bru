@@ -1,0 +1,24 @@
+meta {
+  name: Create article no auth
+  type: grpc
+  seq: 1
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+body:json {
+  {
+    "article": {
+      "title": "No Auth Article",
+      "description": "desc",
+      "body": "body"
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

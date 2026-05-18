@@ -1,0 +1,32 @@
+meta {
+  name: Update user
+  type: grpc
+  seq: 4
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/UpdateUser
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "user": {
+      "bio": {"value": "Updated bio"}
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("token", res.body.user.token);
+  expect(res.body.user.username).to.eql("auth_" + bru.getVar("uid"));
+  expect(res.body.user.email).to.eql("auth_" + bru.getVar("uid") + "@test.com");
+  expect(res.body.user.bio).to.eql("Updated bio");
+  expect(res.body.user.image).to.be.null;
+  expect(typeof res.body.user.token).to.eql("string");
+  expect(res.body.user.token).to.not.eql("");
+}

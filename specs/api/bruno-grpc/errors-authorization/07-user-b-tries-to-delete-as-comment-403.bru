@@ -1,0 +1,25 @@
+meta {
+  name: User B tries to delete A's comment - 403
+  type: grpc
+  seq: 7
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/DeleteComment
+}
+
+headers {
+  authorization: Token {{user_b_token}}
+}
+
+body:json {
+  {
+    "slug": "{{authz_slug}}",
+    "id": {{authz_comment_id}}
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

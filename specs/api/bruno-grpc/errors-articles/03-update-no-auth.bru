@@ -1,0 +1,23 @@
+meta {
+  name: Update no auth
+  type: grpc
+  seq: 3
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/UpdateArticle
+}
+
+body:json {
+  {
+    "slug": "some-slug",
+    "article": {
+      "title": "New Title"
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

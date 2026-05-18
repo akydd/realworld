@@ -1,0 +1,27 @@
+meta {
+  name: User A creates a comment on the article
+  type: grpc
+  seq: 6
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/CreateComment
+}
+
+headers {
+  authorization: Token {{user_a_token}}
+}
+
+body:json {
+  {
+    "slug": "{{authz_slug}}",
+    "comment": {
+      "body": "User A's comment"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("authz_comment_id", res.body.comment.id);
+}

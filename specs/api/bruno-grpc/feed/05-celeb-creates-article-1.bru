@@ -1,0 +1,28 @@
+meta {
+  name: Celeb creates article 1
+  type: grpc
+  seq: 5
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+headers {
+  authorization: Token {{celeb_token}}
+}
+
+body:json {
+  {
+    "article": {
+      "title": "Feed Article 1 {{uid}}",
+      "description": "First feed article",
+      "body": "Body of first article"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("slug1", res.body.article.slug);
+}

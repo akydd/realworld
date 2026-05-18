@@ -1,0 +1,24 @@
+meta {
+  name: Verify unfollow persisted
+  type: grpc
+  seq: 7
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ProfileService/GetProfile
+}
+
+headers {
+  authorization: Token {{main_token}}
+}
+
+body:json {
+  {
+    "username": "celeb_{{uid}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.profile.following).to.eql(false);
+}

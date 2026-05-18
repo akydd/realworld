@@ -1,0 +1,28 @@
+meta {
+  name: User A creates article
+  type: grpc
+  seq: 3
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+headers {
+  authorization: Token {{user_a_token}}
+}
+
+body:json {
+  {
+    "article": {
+      "title": "Authorization Test Article {{uid}}",
+      "description": "For authorization tests",
+      "body": "body"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("authz_slug", res.body.article.slug);
+}

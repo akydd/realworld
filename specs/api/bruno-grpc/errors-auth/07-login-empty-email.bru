@@ -1,0 +1,23 @@
+meta {
+  name: Login empty email
+  type: grpc
+  seq: 7
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/LoginUser
+}
+
+body:json {
+  {
+    "user": {
+      "email": "",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

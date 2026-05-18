@@ -1,0 +1,18 @@
+meta {
+  name: Get user no auth
+  type: grpc
+  seq: 10
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/GetUser
+}
+
+body:json {
+  {}
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

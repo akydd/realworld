@@ -1,0 +1,23 @@
+meta {
+  name: Verify username and email update persisted
+  type: grpc
+  seq: 16
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/GetUser
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {}
+}
+
+script:post-response {
+  expect(res.body.user.username).to.eql("auth2_" + bru.getVar("uid"));
+  expect(res.body.user.email).to.eql("auth2_" + bru.getVar("uid") + "@test.com");
+}

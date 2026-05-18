@@ -1,0 +1,24 @@
+meta {
+  name: Register celeb user
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "feedceleb_{{uid}}",
+      "email": "feedceleb_{{uid}}@test.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("celeb_token", res.body.user.token);
+}

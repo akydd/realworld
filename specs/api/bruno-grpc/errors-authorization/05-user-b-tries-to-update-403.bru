@@ -1,0 +1,27 @@
+meta {
+  name: User B tries to update - 403
+  type: grpc
+  seq: 5
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/UpdateArticle
+}
+
+headers {
+  authorization: Token {{user_b_token}}
+}
+
+body:json {
+  {
+    "slug": "{{authz_slug}}",
+    "article": {
+      "title": "Hijacked Title"
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

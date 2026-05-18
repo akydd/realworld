@@ -1,0 +1,27 @@
+meta {
+  name: Main checks feed
+  type: grpc
+  seq: 7
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/FeedArticles
+}
+
+headers {
+  authorization: Token {{main_token}}
+}
+
+body:json {
+  {
+    "limit": 20,
+    "offset": 0
+  }
+}
+
+script:post-response {
+  expect(res.body.articlesCount).to.eql(2);
+  expect(res.body.articles[0].author.username).to.eql("feedceleb_" + bru.getVar("uid"));
+  expect(res.body.articles[1].author.username).to.eql("feedceleb_" + bru.getVar("uid"));
+}

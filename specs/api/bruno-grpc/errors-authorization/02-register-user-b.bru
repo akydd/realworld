@@ -1,0 +1,24 @@
+meta {
+  name: Register user B
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "authzb_{{uid}}",
+      "email": "authzb_{{uid}}@test.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("user_b_token", res.body.user.token);
+}

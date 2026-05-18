@@ -1,0 +1,27 @@
+meta {
+  name: Update article - remove all tags with empty array
+  type: grpc
+  seq: 13
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/UpdateArticle
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "slug": "{{slug}}",
+    "article": {
+      "tagList": {"tags": []}
+    }
+  }
+}
+
+script:post-response {
+  expect(res.body.article.tagList.length).to.eql(0);
+}

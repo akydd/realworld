@@ -1,0 +1,25 @@
+meta {
+  name: Unfavorite article
+  type: grpc
+  seq: 7
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/UnfavoriteArticle
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "slug": "{{slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.article.favorited).to.eql(false);
+  expect(res.body.article.favoritesCount).to.eql(0);
+}

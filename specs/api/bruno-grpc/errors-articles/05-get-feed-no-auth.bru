@@ -1,0 +1,21 @@
+meta {
+  name: Get feed no auth
+  type: grpc
+  seq: 5
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/FeedArticles
+}
+
+body:json {
+  {
+    "limit": 20,
+    "offset": 0
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

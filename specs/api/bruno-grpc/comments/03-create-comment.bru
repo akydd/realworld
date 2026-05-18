@@ -1,0 +1,32 @@
+meta {
+  name: Create comment
+  type: grpc
+  seq: 3
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/CreateComment
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "slug": "{{slug}}",
+    "comment": {
+      "body": "Test comment body"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("comment_id", res.body.comment.id);
+  expect(Number.isInteger(res.body.comment.id)).to.eql(true);
+  expect(res.body.comment.body).to.eql("Test comment body");
+  expect(res.body.comment.createdAt).to.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+  expect(res.body.comment.updatedAt).to.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+  expect(res.body.comment.author.username).to.eql("cmt_" + bru.getVar("uid"));
+}

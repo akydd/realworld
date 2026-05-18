@@ -1,0 +1,25 @@
+meta {
+  name: Favorite article
+  type: grpc
+  seq: 3
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/FavoriteArticle
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "slug": "{{slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.article.favorited).to.eql(true);
+  expect(res.body.article.favoritesCount).to.eql(1);
+}

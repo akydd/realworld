@@ -1,0 +1,22 @@
+meta {
+  name: List articles without auth
+  type: grpc
+  seq: 8
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/ListArticles
+}
+
+body:json {
+  {
+    "limit": 20,
+    "offset": 0
+  }
+}
+
+script:post-response {
+  expect(Array.isArray(res.body.articles)).to.eql(true);
+  expect(typeof res.body.articles[0].favorited).to.eql("boolean");
+}

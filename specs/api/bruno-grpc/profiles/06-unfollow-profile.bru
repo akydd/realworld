@@ -1,0 +1,25 @@
+meta {
+  name: Unfollow profile
+  type: grpc
+  seq: 6
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ProfileService/UnfollowUser
+}
+
+headers {
+  authorization: Token {{main_token}}
+}
+
+body:json {
+  {
+    "username": "celeb_{{uid}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.profile.username).to.eql("celeb_" + bru.getVar("uid"));
+  expect(res.body.profile.following).to.eql(false);
+}

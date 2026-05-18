@@ -1,0 +1,24 @@
+meta {
+  name: User B tries to delete - 403
+  type: grpc
+  seq: 4
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/DeleteArticle
+}
+
+headers {
+  authorization: Token {{user_b_token}}
+}
+
+body:json {
+  {
+    "slug": "{{authz_slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

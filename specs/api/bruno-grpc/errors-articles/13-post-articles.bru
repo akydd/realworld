@@ -1,0 +1,29 @@
+meta {
+  name: Duplicate title second article also succeeds
+  type: grpc
+  seq: 13
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+headers {
+  authorization: Token {{earr_token}}
+}
+
+body:json {
+  {
+    "article": {
+      "title": "Duplicate Title {{uid}}",
+      "description": "Second",
+      "body": "body"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("dup_slug2", res.body.article.slug);
+  expect(res.body.article.slug).to.not.eql(bru.getVar("dup_slug1"));
+}

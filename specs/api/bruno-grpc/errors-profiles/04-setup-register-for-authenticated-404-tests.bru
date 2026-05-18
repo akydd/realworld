@@ -1,0 +1,24 @@
+meta {
+  name: Setup register for authenticated 404 tests
+  type: grpc
+  seq: 4
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "eprof_{{uid}}",
+      "email": "eprof_{{uid}}@test.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("eprof_token", res.body.user.token);
+}

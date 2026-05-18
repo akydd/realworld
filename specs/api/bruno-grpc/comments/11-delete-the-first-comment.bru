@@ -1,0 +1,21 @@
+meta {
+  name: Delete the first comment
+  type: grpc
+  seq: 11
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/DeleteComment
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "slug": "{{slug}}",
+    "id": {{comment_id_1}}
+  }
+}

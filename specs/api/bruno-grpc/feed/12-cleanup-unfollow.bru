@@ -1,0 +1,20 @@
+meta {
+  name: Cleanup unfollow
+  type: grpc
+  seq: 12
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ProfileService/UnfollowUser
+}
+
+headers {
+  authorization: Token {{main_token}}
+}
+
+body:json {
+  {
+    "username": "feedceleb_{{uid}}"
+  }
+}

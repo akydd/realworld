@@ -1,0 +1,27 @@
+meta {
+  name: Selective deletion - create two comments delete one verify the other remains
+  type: grpc
+  seq: 8
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/CreateComment
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "slug": "{{slug}}",
+    "comment": {
+      "body": "First comment"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("comment_id_1", res.body.comment.id);
+}

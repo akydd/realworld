@@ -1,0 +1,20 @@
+meta {
+  name: Delete no auth
+  type: grpc
+  seq: 4
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/DeleteArticle
+}
+
+body:json {
+  {
+    "slug": "some-slug"
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

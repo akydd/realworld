@@ -1,0 +1,24 @@
+meta {
+  name: Register valid user for duplicate and login tests
+  type: grpc
+  seq: 4
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "dup_{{uid}}",
+      "email": "dup_{{uid}}@test.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("dup_token", res.body.user.token);
+}

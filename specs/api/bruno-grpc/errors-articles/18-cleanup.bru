@@ -1,0 +1,20 @@
+meta {
+  name: Cleanup article 1
+  type: grpc
+  seq: 18
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/DeleteArticle
+}
+
+headers {
+  authorization: Token {{earr_token}}
+}
+
+body:json {
+  {
+    "slug": "{{dup_slug1}}"
+  }
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Verify only the second comment remains
+  type: grpc
+  seq: 12
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/GetComments
+}
+
+body:json {
+  {
+    "slug": "{{slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.comments.length).to.eql(1);
+  expect(res.body.comments[0].id).to.eql(bru.getVar("comment_id_2"));
+  expect(res.body.comments[0].body).to.eql("Second comment");
+}

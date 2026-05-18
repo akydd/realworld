@@ -1,0 +1,20 @@
+meta {
+  name: Verify tags were actually removed
+  type: grpc
+  seq: 14
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/GetArticleBySlug
+}
+
+body:json {
+  {
+    "slug": "{{slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.article.tagList.length).to.eql(0);
+}

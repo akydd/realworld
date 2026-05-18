@@ -1,0 +1,28 @@
+meta {
+  name: Duplicate titles are allowed - each gets a unique slug
+  type: grpc
+  seq: 12
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/CreateArticle
+}
+
+headers {
+  authorization: Token {{earr_token}}
+}
+
+body:json {
+  {
+    "article": {
+      "title": "Duplicate Title {{uid}}",
+      "description": "First",
+      "body": "body"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("dup_slug1", res.body.article.slug);
+}

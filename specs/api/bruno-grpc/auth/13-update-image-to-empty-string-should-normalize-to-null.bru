@@ -1,0 +1,27 @@
+meta {
+  name: Update image to empty string should normalize to null
+  type: grpc
+  seq: 13
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/UpdateUser
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "user": {
+      "image": {"value": ""}
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("token", res.body.user.token);
+  expect(res.body.user.image).to.be.null;
+}

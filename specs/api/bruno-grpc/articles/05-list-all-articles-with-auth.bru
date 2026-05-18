@@ -1,0 +1,26 @@
+meta {
+  name: List all articles with auth
+  type: grpc
+  seq: 5
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/ListArticles
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "limit": 20,
+    "offset": 0
+  }
+}
+
+script:post-response {
+  expect(Array.isArray(res.body.articles)).to.eql(true);
+  expect(res.body.articlesCount).to.be.at.least(1);
+}

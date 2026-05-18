@@ -1,0 +1,27 @@
+meta {
+  name: Post second comment
+  type: grpc
+  seq: 9
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/CreateComment
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "slug": "{{slug}}",
+    "comment": {
+      "body": "Second comment"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("comment_id_2", res.body.comment.id);
+}

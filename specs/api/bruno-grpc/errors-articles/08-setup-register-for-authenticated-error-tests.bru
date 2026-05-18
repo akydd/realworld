@@ -1,0 +1,24 @@
+meta {
+  name: Setup register for authenticated error tests
+  type: grpc
+  seq: 8
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "earr_{{uid}}",
+      "email": "earr_{{uid}}@test.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("earr_token", res.body.user.token);
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Register empty email
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/RegisterUser
+}
+
+body:json {
+  {
+    "user": {
+      "username": "eb_blank_{{uid}}",
+      "email": "",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

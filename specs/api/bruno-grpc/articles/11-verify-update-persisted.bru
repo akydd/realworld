@@ -1,0 +1,20 @@
+meta {
+  name: Verify update persisted
+  type: grpc
+  seq: 11
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/GetArticleBySlug
+}
+
+body:json {
+  {
+    "slug": "{{slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.article.body).to.eql("Updated body content");
+}

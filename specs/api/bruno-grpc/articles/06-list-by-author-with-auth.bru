@@ -1,0 +1,28 @@
+meta {
+  name: List by author with auth
+  type: grpc
+  seq: 6
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/ListArticles
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "author": "art_{{uid}}",
+    "limit": 20,
+    "offset": 0
+  }
+}
+
+script:post-response {
+  expect(res.body.articlesCount).to.eql(1);
+  expect(res.body.articles[0].author.username).to.eql("art_" + bru.getVar("uid"));
+  expect(typeof res.body.articles[0].favorited).to.eql("boolean");
+}

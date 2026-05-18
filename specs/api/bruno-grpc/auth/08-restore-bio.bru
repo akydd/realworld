@@ -1,0 +1,27 @@
+meta {
+  name: Restore bio
+  type: grpc
+  seq: 8
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/UpdateUser
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "user": {
+      "bio": {"value": "Restored bio"}
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("token", res.body.user.token);
+  expect(res.body.user.bio).to.eql("Restored bio");
+}

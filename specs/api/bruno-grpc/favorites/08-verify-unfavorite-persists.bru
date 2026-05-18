@@ -1,0 +1,25 @@
+meta {
+  name: Verify unfavorite persists
+  type: grpc
+  seq: 8
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/GetArticleBySlug
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "slug": "{{slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.article.favorited).to.eql(false);
+  expect(res.body.article.favoritesCount).to.eql(0);
+}

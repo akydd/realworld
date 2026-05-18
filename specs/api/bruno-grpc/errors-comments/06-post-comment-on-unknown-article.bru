@@ -1,0 +1,27 @@
+meta {
+  name: Post comment on unknown article
+  type: grpc
+  seq: 6
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/CreateComment
+}
+
+headers {
+  authorization: Token {{ecmt_token}}
+}
+
+body:json {
+  {
+    "slug": "unknown-slug-{{uid}}",
+    "comment": {
+      "body": "orphan comment"
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

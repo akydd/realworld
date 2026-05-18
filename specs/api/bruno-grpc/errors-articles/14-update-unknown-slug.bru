@@ -1,0 +1,27 @@
+meta {
+  name: Update unknown slug
+  type: grpc
+  seq: 14
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/UpdateArticle
+}
+
+headers {
+  authorization: Token {{earr_token}}
+}
+
+body:json {
+  {
+    "slug": "unknown-slug-{{uid}}",
+    "article": {
+      "title": "New Title"
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

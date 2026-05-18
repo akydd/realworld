@@ -1,0 +1,20 @@
+meta {
+  name: Get tags
+  type: grpc
+  seq: 3
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: TagService/GetTags
+}
+
+body:json {
+  {}
+}
+
+script:post-response {
+  expect(Array.isArray(res.body.tags)).to.eql(true);
+  expect(res.body.tags).to.include("tag_" + bru.getVar("uid") + "_a");
+  expect(res.body.tags).to.include("tag_" + bru.getVar("uid") + "_b");
+}

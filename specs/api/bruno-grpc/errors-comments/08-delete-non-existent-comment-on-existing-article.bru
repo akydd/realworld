@@ -1,0 +1,25 @@
+meta {
+  name: Delete non-existent comment on existing article
+  type: grpc
+  seq: 8
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/DeleteComment
+}
+
+headers {
+  authorization: Token {{ecmt_token}}
+}
+
+body:json {
+  {
+    "slug": "{{ecmt_slug}}",
+    "id": 999999
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

@@ -1,0 +1,23 @@
+meta {
+  name: List by author
+  type: grpc
+  seq: 4
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/ListArticles
+}
+
+body:json {
+  {
+    "author": "art_{{uid}}",
+    "limit": 20,
+    "offset": 0
+  }
+}
+
+script:post-response {
+  expect(res.body.articlesCount).to.eql(1);
+  expect(res.body.articles[0].author.username).to.eql("art_" + bru.getVar("uid"));
+}

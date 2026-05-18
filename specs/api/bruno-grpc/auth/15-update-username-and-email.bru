@@ -1,0 +1,29 @@
+meta {
+  name: Update username and email
+  type: grpc
+  seq: 15
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: UserService/UpdateUser
+}
+
+headers {
+  authorization: Token {{token}}
+}
+
+body:json {
+  {
+    "user": {
+      "username": "auth2_{{uid}}",
+      "email": "auth2_{{uid}}@test.com"
+    }
+  }
+}
+
+script:post-response {
+  bru.setVar("token", res.body.user.token);
+  expect(res.body.user.username).to.eql("auth2_" + bru.getVar("uid"));
+  expect(res.body.user.email).to.eql("auth2_" + bru.getVar("uid") + "@test.com");
+}

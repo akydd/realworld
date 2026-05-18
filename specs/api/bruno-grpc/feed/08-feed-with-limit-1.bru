@@ -1,0 +1,27 @@
+meta {
+  name: Feed with limit 1
+  type: grpc
+  seq: 8
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/FeedArticles
+}
+
+headers {
+  authorization: Token {{main_token}}
+}
+
+body:json {
+  {
+    "limit": 1,
+    "offset": 0
+  }
+}
+
+script:post-response {
+  expect(res.body.articles.length).to.eql(1);
+  expect(res.body.articlesCount).to.eql(2);
+  expect(res.body.articles[0].title).to.eql("Feed Article 2 " + bru.getVar("uid"));
+}

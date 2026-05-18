@@ -1,0 +1,20 @@
+meta {
+  name: Get unknown slug
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ArticleService/GetArticleBySlug
+}
+
+body:json {
+  {
+    "slug": "unknown-slug-{{uid}}"
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

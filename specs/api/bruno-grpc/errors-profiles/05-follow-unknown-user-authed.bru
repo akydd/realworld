@@ -1,0 +1,24 @@
+meta {
+  name: Follow unknown user authed
+  type: grpc
+  seq: 5
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ProfileService/FollowUser
+}
+
+headers {
+  authorization: Token {{eprof_token}}
+}
+
+body:json {
+  {
+    "username": "unknown_user_{{uid}}"
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

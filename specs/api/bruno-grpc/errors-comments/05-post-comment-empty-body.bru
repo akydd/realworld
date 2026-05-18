@@ -1,0 +1,27 @@
+meta {
+  name: Post comment empty body
+  type: grpc
+  seq: 5
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/CreateComment
+}
+
+headers {
+  authorization: Token {{ecmt_token}}
+}
+
+body:json {
+  {
+    "slug": "{{ecmt_slug}}",
+    "comment": {
+      "body": ""
+    }
+  }
+}
+
+script:post-response {
+  expect(res.error).to.exist;
+}

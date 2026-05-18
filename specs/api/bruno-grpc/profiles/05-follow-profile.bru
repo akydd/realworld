@@ -1,0 +1,25 @@
+meta {
+  name: Follow profile
+  type: grpc
+  seq: 5
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: ProfileService/FollowUser
+}
+
+headers {
+  authorization: Token {{main_token}}
+}
+
+body:json {
+  {
+    "username": "celeb_{{uid}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.profile.username).to.eql("celeb_" + bru.getVar("uid"));
+  expect(res.body.profile.following).to.eql(true);
+}

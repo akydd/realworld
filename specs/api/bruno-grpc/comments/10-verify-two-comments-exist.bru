@@ -1,0 +1,20 @@
+meta {
+  name: Verify two comments exist
+  type: grpc
+  seq: 10
+}
+
+grpc {
+  url: {{grpc_host}}
+  method: CommentService/GetComments
+}
+
+body:json {
+  {
+    "slug": "{{slug}}"
+  }
+}
+
+script:post-response {
+  expect(res.body.comments.length).to.eql(2);
+}
